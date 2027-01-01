@@ -4,7 +4,7 @@ Rotina semanal de estudos da faculdade: grade de **segunda a domingo**, você es
 o que estudar em cada dia, define o **dia de descanso** 🌙 e recebe a
 **notificação do que estudar hoje** 🔔.
 
-🎓 **Use agora:** https://agenda-estudos.vercel.app
+🎓 **Use agora:** https://agenda-estudos-eight.vercel.app
 
 ## Como funciona
 
