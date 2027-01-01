@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0f1226" />
+<meta name="description" content="Agenda de Estudos — monte sua rotina semanal da faculdade, defina seu dia de descanso e receba a notificação do que estudar hoje." />
+<title>📚 Agenda de Estudos</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">📚</span>
+      <div>
+        <h1>Agenda de <span>Estudos</span></h1>
+        <p id="todayLabel" class="today-label"></p>
+      </div>
+    </div>
+    <button id="notifyBtn" class="bell" type="button" aria-label="Ativar notificações">🔔</button>
+  </header>
+
+  <section id="todayCard" class="today-card" aria-live="polite"></section>
+
+  <section class="notify-bar">
+    <div class="notify-text">
+      <strong>🔔 Lembrete diário</strong>
+      <span id="notifyStatus">Ative pra receber o que estudar hoje.</span>
+    </div>
+    <label class="time-label">às
+      <input id="notifyTime" type="time" value="08:00" />
+    </label>
+    <button id="notifyToggle" class="btn btn-ghost" type="button">Ativar</button>
+    <button id="notifyTest" class="btn btn-ghost" type="button">Testar</button>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <h2 class="week-title">🗓️ Minha semana</h2>
+  <p class="week-hint">Toca em <strong>+ Estudar</strong> pra montar cada dia, ou em <strong>🌙 Descanso</strong> pra definir o dia de folga.</p>
+  <section id="week" class="week" aria-label="Grade semanal de segunda a domingo"></section>
+
+  <footer class="foot">
+    <span>Feito pra rotina da faculdade 🎓 · seus dados ficam salvos neste aparelho</span>
+    <span class="foot-actions">
+      <button id="exportBtn" type="button">Exportar</button>
+      <button id="importBtn" type="button">Importar</button>
+      <input id="importFile" type="file" accept="application/json" hidden />
+    </span>
+  </footer>
+</main>
+
+<div id="sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-card">
+    <h3 id="sheetTitle">Novo bloco de estudo</h3>
+    <form id="blockForm">
+      <label>Matéria
+        <input id="fSubject" type="text" required maxlength="60" placeholder="Ex.: Cálculo I" list="subjectIdeas" autocomplete="off" />
+        <datalist id="subjectIdeas">
+          <option value="Cálculo"></option><option value="Programação"></option>
+          <option value="Física"></option><option value="Álgebra Linear"></option>
+          <option value="Estruturas de Dados"></option><option value="Eletrônica"></option>
+          <option value="Banco de Dados"></option><option value="Inglês"></option>
+          <option value="Revisão"></option><option value="Trabalho / Projeto"></option>
+        </datalist>
+      </label>
+      <label>Assunto (opcional)
+        <input id="fTopic" type="text" maxlength="80" placeholder="Ex.: derivadas, lista 3…" autocomplete="off" />
+      </label>
+      <div class="form-row">
+        <label>Dia
+          <select id="fDay"></select>
+        </label>
+        <label>Início
+          <input id="fStart" type="time" value="19:00" required />
+        </label>
+        <label>Duração
+          <select id="fDuration">
+            <option value="30">30 min</option>
+            <option value="45">45 min</option>
+            <option value="60" selected>1h</option>
+            <option value="90">1h30</option>
+            <option value="120">2h</option>
+            <option value="180">3h</option>
+          </select>
+        </label>
+      </div>
+      <div class="sheet-actions">
+        <button id="deleteBtn" class="btn btn-danger hidden" type="button">Excluir</button>
+        <span class="spacer"></span>
+        <button id="cancelBtn" class="btn btn-ghost" type="button">Cancelar</button>
+        <button class="btn btn-primary" type="submit">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
